@@ -25,6 +25,26 @@ The scanner is designed for authorised admission staff. Staff enter a PIN, start
 - **Scanner controls:** staff can start and stop the camera scanner.
 - **Accessible feedback:** status messages are announced through an accessible live region.
 
+## Application screenshots
+
+These screenshots show the actual deployed scanner interface and its admission states. Guest QR codes and identifying details have been obscured for privacy.
+
+### 1. Staff PIN entry
+
+![Staff PIN entry screen](pin-entry.jpg)
+
+### 2. Access granted
+
+![Scanner access granted screen](access-granted.jpg)
+
+### 3. Duplicate check-in prevention
+
+![Already checked in warning](duplicate-checkin.jpg)
+
+### 4. Successful guest admission
+
+![Valid admission result](valid-admission.jpg)
+
 ## Guest journey and system workflow
 
 The wider event workflow is:
@@ -77,7 +97,7 @@ The diagram describes the end-to-end workflow. The scanner's browser code is in 
 
 The scanner depends on the separately deployed backend and guest database. Opening the page alone does not provide a working check-in service.
 
-## Deployment notes
+## Deployment and security notes
 
 The front end is published using GitHub Pages. The backend endpoint is a separately deployed Cloudflare Worker.
 
@@ -87,10 +107,6 @@ Before deploying your own instance:
 - Ensure the backend validates staff access and performs check-in updates securely.
 - Make the backend enforce one-time admission atomically. Browser-side repeat-scan guards are only a user-experience safeguard and cannot prevent all duplicate requests.
 - Restrict access to guest data and avoid exposing personal guest information in screenshots or public examples.
-
-## Screenshots
-
-Screenshots of the live scanner, successful admission, duplicate-scan response and invalid-code response can be added here. Remove or obscure guest names, contact details, QR values, PINs and other private information before publishing screenshots.
 
 ## Project contribution
 
